@@ -1,0 +1,8 @@
+name = "resoloop-project"
+version = "0.1.0"
+
+[build.dev]
+optimization_preset = "dev"
+layout_engine = "builtin"
+
+[dependencies]

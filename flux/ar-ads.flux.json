@@ -1,0 +1,1364 @@
+{
+  "schemaVersion": "1",
+  "projectDirectory": ".",
+  "parent": "$slot:ar-runtime-controller",
+  "worldState": "../.resoloop/slum02/state/slum02.json",
+  "deployState": "../.resoloop/slum02/flux/ar-ads.json",
+  "modules": [
+    {
+      "name": "ar-ads",
+      "source": "ARAds.pg",
+      "module": "ARAds",
+      "bindings": {
+        "UseTestClock": {
+          "target": "$member:ar-runtime-use-test-clock.Value",
+          "mode": "source"
+        },
+        "TestSeconds": {
+          "target": "$member:ar-runtime-test-seconds.Value",
+          "mode": "source"
+        },
+        "PlaybackEnabled": {
+          "target": "$member:ar-runtime-playback-enabled.Value",
+          "mode": "source"
+        },
+        "D00ID": {
+          "target": "$member:ad-01-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D00Migration": {
+          "target": "$member:ad-01-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D00AAtlas": {
+          "target": "$member:ad-01-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D00AFrame": {
+          "target": "$member:ad-01-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D00ATint": {
+          "target": "$member:ad-01-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D00AVisible": {
+          "target": "$member:ad-01-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D00BAtlas": {
+          "target": "$member:ad-01-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D00BFrame": {
+          "target": "$member:ad-01-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D00BTint": {
+          "target": "$member:ad-01-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D00BVisible": {
+          "target": "$member:ad-01-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D01ID": {
+          "target": "$member:ad-02-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D01Migration": {
+          "target": "$member:ad-02-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D01AAtlas": {
+          "target": "$member:ad-02-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D01AFrame": {
+          "target": "$member:ad-02-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D01ATint": {
+          "target": "$member:ad-02-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D01AVisible": {
+          "target": "$member:ad-02-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D01BAtlas": {
+          "target": "$member:ad-02-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D01BFrame": {
+          "target": "$member:ad-02-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D01BTint": {
+          "target": "$member:ad-02-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D01BVisible": {
+          "target": "$member:ad-02-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D01ACutoff": {
+          "target": "$member:ad-02-ar-a-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D01BCutoff": {
+          "target": "$member:ad-02-ar-b-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D02ID": {
+          "target": "$member:ad-03-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D02Migration": {
+          "target": "$member:ad-03-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D02AAtlas": {
+          "target": "$member:ad-03-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D02AFrame": {
+          "target": "$member:ad-03-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D02ATint": {
+          "target": "$member:ad-03-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D02AVisible": {
+          "target": "$member:ad-03-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D02BAtlas": {
+          "target": "$member:ad-03-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D02BFrame": {
+          "target": "$member:ad-03-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D02BTint": {
+          "target": "$member:ad-03-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D02BVisible": {
+          "target": "$member:ad-03-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D02AMask": {
+          "target": "$member:ad-03-ar-a-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D02BMask": {
+          "target": "$member:ad-03-ar-b-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D02LineOffset": {
+          "target": "$member:ad-03-ar-line-material.TextureOffset",
+          "mode": "drive"
+        },
+        "D02LineVisible": {
+          "target": "$member:ad-03-ar-line-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D03ID": {
+          "target": "$member:ad-04-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D03Migration": {
+          "target": "$member:ad-04-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D03AAtlas": {
+          "target": "$member:ad-04-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D03AFrame": {
+          "target": "$member:ad-04-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D03ATint": {
+          "target": "$member:ad-04-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D03AVisible": {
+          "target": "$member:ad-04-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D03BAtlas": {
+          "target": "$member:ad-04-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D03BFrame": {
+          "target": "$member:ad-04-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D03BTint": {
+          "target": "$member:ad-04-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D03BVisible": {
+          "target": "$member:ad-04-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D04ID": {
+          "target": "$member:ad-05-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D04Migration": {
+          "target": "$member:ad-05-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D04AAtlas": {
+          "target": "$member:ad-05-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D04AFrame": {
+          "target": "$member:ad-05-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D04ATint": {
+          "target": "$member:ad-05-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D04AVisible": {
+          "target": "$member:ad-05-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D04BAtlas": {
+          "target": "$member:ad-05-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D04BFrame": {
+          "target": "$member:ad-05-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D04BTint": {
+          "target": "$member:ad-05-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D04BVisible": {
+          "target": "$member:ad-05-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D04ACutoff": {
+          "target": "$member:ad-05-ar-a-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D04BCutoff": {
+          "target": "$member:ad-05-ar-b-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D05ID": {
+          "target": "$member:ad-06-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D05Migration": {
+          "target": "$member:ad-06-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D05AAtlas": {
+          "target": "$member:ad-06-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D05AFrame": {
+          "target": "$member:ad-06-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D05ATint": {
+          "target": "$member:ad-06-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D05AVisible": {
+          "target": "$member:ad-06-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D05BAtlas": {
+          "target": "$member:ad-06-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D05BFrame": {
+          "target": "$member:ad-06-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D05BTint": {
+          "target": "$member:ad-06-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D05BVisible": {
+          "target": "$member:ad-06-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D05AMask": {
+          "target": "$member:ad-06-ar-a-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D05BMask": {
+          "target": "$member:ad-06-ar-b-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D05LineOffset": {
+          "target": "$member:ad-06-ar-line-material.TextureOffset",
+          "mode": "drive"
+        },
+        "D05LineVisible": {
+          "target": "$member:ad-06-ar-line-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D06ID": {
+          "target": "$member:ad-07-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D06Migration": {
+          "target": "$member:ad-07-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D06AAtlas": {
+          "target": "$member:ad-07-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D06AFrame": {
+          "target": "$member:ad-07-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D06ATint": {
+          "target": "$member:ad-07-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D06AVisible": {
+          "target": "$member:ad-07-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D06BAtlas": {
+          "target": "$member:ad-07-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D06BFrame": {
+          "target": "$member:ad-07-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D06BTint": {
+          "target": "$member:ad-07-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D06BVisible": {
+          "target": "$member:ad-07-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D07ID": {
+          "target": "$member:ad-08-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D07Migration": {
+          "target": "$member:ad-08-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D07AAtlas": {
+          "target": "$member:ad-08-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D07AFrame": {
+          "target": "$member:ad-08-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D07ATint": {
+          "target": "$member:ad-08-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D07AVisible": {
+          "target": "$member:ad-08-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D07BAtlas": {
+          "target": "$member:ad-08-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D07BFrame": {
+          "target": "$member:ad-08-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D07BTint": {
+          "target": "$member:ad-08-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D07BVisible": {
+          "target": "$member:ad-08-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D07ACutoff": {
+          "target": "$member:ad-08-ar-a-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D07BCutoff": {
+          "target": "$member:ad-08-ar-b-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D08ID": {
+          "target": "$member:ad-09-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D08Migration": {
+          "target": "$member:ad-09-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D08AAtlas": {
+          "target": "$member:ad-09-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D08AFrame": {
+          "target": "$member:ad-09-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D08ATint": {
+          "target": "$member:ad-09-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D08AVisible": {
+          "target": "$member:ad-09-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D08BAtlas": {
+          "target": "$member:ad-09-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D08BFrame": {
+          "target": "$member:ad-09-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D08BTint": {
+          "target": "$member:ad-09-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D08BVisible": {
+          "target": "$member:ad-09-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D08AMask": {
+          "target": "$member:ad-09-ar-a-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D08BMask": {
+          "target": "$member:ad-09-ar-b-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D08LineOffset": {
+          "target": "$member:ad-09-ar-line-material.TextureOffset",
+          "mode": "drive"
+        },
+        "D08LineVisible": {
+          "target": "$member:ad-09-ar-line-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D09ID": {
+          "target": "$member:ad-10-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D09Migration": {
+          "target": "$member:ad-10-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D09AAtlas": {
+          "target": "$member:ad-10-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D09AFrame": {
+          "target": "$member:ad-10-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D09ATint": {
+          "target": "$member:ad-10-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D09AVisible": {
+          "target": "$member:ad-10-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D09BAtlas": {
+          "target": "$member:ad-10-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D09BFrame": {
+          "target": "$member:ad-10-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D09BTint": {
+          "target": "$member:ad-10-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D09BVisible": {
+          "target": "$member:ad-10-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D10ID": {
+          "target": "$member:ad-11-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D10Migration": {
+          "target": "$member:ad-11-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D10AAtlas": {
+          "target": "$member:ad-11-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D10AFrame": {
+          "target": "$member:ad-11-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D10ATint": {
+          "target": "$member:ad-11-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D10AVisible": {
+          "target": "$member:ad-11-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D10BAtlas": {
+          "target": "$member:ad-11-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D10BFrame": {
+          "target": "$member:ad-11-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D10BTint": {
+          "target": "$member:ad-11-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D10BVisible": {
+          "target": "$member:ad-11-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D10ACutoff": {
+          "target": "$member:ad-11-ar-a-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D10BCutoff": {
+          "target": "$member:ad-11-ar-b-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D11ID": {
+          "target": "$member:ad-12-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D11Migration": {
+          "target": "$member:ad-12-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D11AAtlas": {
+          "target": "$member:ad-12-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D11AFrame": {
+          "target": "$member:ad-12-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D11ATint": {
+          "target": "$member:ad-12-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D11AVisible": {
+          "target": "$member:ad-12-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D11BAtlas": {
+          "target": "$member:ad-12-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D11BFrame": {
+          "target": "$member:ad-12-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D11BTint": {
+          "target": "$member:ad-12-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D11BVisible": {
+          "target": "$member:ad-12-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D11AMask": {
+          "target": "$member:ad-12-ar-a-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D11BMask": {
+          "target": "$member:ad-12-ar-b-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D11LineOffset": {
+          "target": "$member:ad-12-ar-line-material.TextureOffset",
+          "mode": "drive"
+        },
+        "D11LineVisible": {
+          "target": "$member:ad-12-ar-line-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D12ID": {
+          "target": "$member:ad-13-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D12Migration": {
+          "target": "$member:ad-13-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D12AAtlas": {
+          "target": "$member:ad-13-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D12AFrame": {
+          "target": "$member:ad-13-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D12ATint": {
+          "target": "$member:ad-13-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D12AVisible": {
+          "target": "$member:ad-13-ar-a-visible.Value",
+          "mode": "drive"
+        },
+        "D12BAtlas": {
+          "target": "$member:ad-13-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D12BFrame": {
+          "target": "$member:ad-13-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D12BTint": {
+          "target": "$member:ad-13-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D12BVisible": {
+          "target": "$member:ad-13-ar-b-visible.Value",
+          "mode": "drive"
+        },
+        "D13ID": {
+          "target": "$member:ad-14-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D13Migration": {
+          "target": "$member:ad-14-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D13AAtlas": {
+          "target": "$member:ad-14-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D13AFrame": {
+          "target": "$member:ad-14-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D13ATint": {
+          "target": "$member:ad-14-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D13AVisible": {
+          "target": "$member:ad-14-ar-a-visible.Value",
+          "mode": "drive"
+        },
+        "D13BAtlas": {
+          "target": "$member:ad-14-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D13BFrame": {
+          "target": "$member:ad-14-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D13BTint": {
+          "target": "$member:ad-14-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D13BVisible": {
+          "target": "$member:ad-14-ar-b-visible.Value",
+          "mode": "drive"
+        },
+        "D13ACutoff": {
+          "target": "$member:ad-14-ar-a-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D13BCutoff": {
+          "target": "$member:ad-14-ar-b-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D14ID": {
+          "target": "$member:ad-15-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D14Migration": {
+          "target": "$member:ad-15-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D14AAtlas": {
+          "target": "$member:ad-15-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D14AFrame": {
+          "target": "$member:ad-15-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D14ATint": {
+          "target": "$member:ad-15-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D14AVisible": {
+          "target": "$member:ad-15-ar-a-visible.Value",
+          "mode": "drive"
+        },
+        "D14BAtlas": {
+          "target": "$member:ad-15-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D14BFrame": {
+          "target": "$member:ad-15-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D14BTint": {
+          "target": "$member:ad-15-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D14BVisible": {
+          "target": "$member:ad-15-ar-b-visible.Value",
+          "mode": "drive"
+        },
+        "D14AMask": {
+          "target": "$member:ad-15-ar-a-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D14BMask": {
+          "target": "$member:ad-15-ar-b-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D14LineOffset": {
+          "target": "$member:ad-15-ar-line-material.TextureOffset",
+          "mode": "drive"
+        },
+        "D14LineVisible": {
+          "target": "$member:ad-15-ar-line-visible.Value",
+          "mode": "drive"
+        },
+        "D15ID": {
+          "target": "$member:ad-16-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D15Migration": {
+          "target": "$member:ad-16-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D15AAtlas": {
+          "target": "$member:ad-16-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D15AFrame": {
+          "target": "$member:ad-16-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D15ATint": {
+          "target": "$member:ad-16-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D15AVisible": {
+          "target": "$member:ad-16-ar-a-visible.Value",
+          "mode": "drive"
+        },
+        "D15BAtlas": {
+          "target": "$member:ad-16-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D15BFrame": {
+          "target": "$member:ad-16-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D15BTint": {
+          "target": "$member:ad-16-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D15BVisible": {
+          "target": "$member:ad-16-ar-b-visible.Value",
+          "mode": "drive"
+        },
+        "D16ID": {
+          "target": "$member:ad-17-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D16Migration": {
+          "target": "$member:ad-17-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D16AAtlas": {
+          "target": "$member:ad-17-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D16AFrame": {
+          "target": "$member:ad-17-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D16ATint": {
+          "target": "$member:ad-17-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D16AVisible": {
+          "target": "$member:ad-17-ar-a-visible.Value",
+          "mode": "drive"
+        },
+        "D16BAtlas": {
+          "target": "$member:ad-17-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D16BFrame": {
+          "target": "$member:ad-17-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D16BTint": {
+          "target": "$member:ad-17-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D16BVisible": {
+          "target": "$member:ad-17-ar-b-visible.Value",
+          "mode": "drive"
+        },
+        "D16ACutoff": {
+          "target": "$member:ad-17-ar-a-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D16BCutoff": {
+          "target": "$member:ad-17-ar-b-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D17ID": {
+          "target": "$member:ad-18-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D17Migration": {
+          "target": "$member:ad-18-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D17AAtlas": {
+          "target": "$member:ad-18-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D17AFrame": {
+          "target": "$member:ad-18-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D17ATint": {
+          "target": "$member:ad-18-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D17AVisible": {
+          "target": "$member:ad-18-ar-a-visible.Value",
+          "mode": "drive"
+        },
+        "D17BAtlas": {
+          "target": "$member:ad-18-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D17BFrame": {
+          "target": "$member:ad-18-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D17BTint": {
+          "target": "$member:ad-18-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D17BVisible": {
+          "target": "$member:ad-18-ar-b-visible.Value",
+          "mode": "drive"
+        },
+        "D17AMask": {
+          "target": "$member:ad-18-ar-a-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D17BMask": {
+          "target": "$member:ad-18-ar-b-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D17LineOffset": {
+          "target": "$member:ad-18-ar-line-material.TextureOffset",
+          "mode": "drive"
+        },
+        "D17LineVisible": {
+          "target": "$member:ad-18-ar-line-visible.Value",
+          "mode": "drive"
+        },
+        "D18ID": {
+          "target": "$member:ad-19-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D18Migration": {
+          "target": "$member:ad-19-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D18AAtlas": {
+          "target": "$member:ad-19-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D18AFrame": {
+          "target": "$member:ad-19-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D18ATint": {
+          "target": "$member:ad-19-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D18AVisible": {
+          "target": "$member:ad-19-ar-a-visible.Value",
+          "mode": "drive"
+        },
+        "D18BAtlas": {
+          "target": "$member:ad-19-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D18BFrame": {
+          "target": "$member:ad-19-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D18BTint": {
+          "target": "$member:ad-19-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D18BVisible": {
+          "target": "$member:ad-19-ar-b-visible.Value",
+          "mode": "drive"
+        },
+        "D19ID": {
+          "target": "$member:ad-20-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D19Migration": {
+          "target": "$member:ad-20-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D19AAtlas": {
+          "target": "$member:ad-20-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D19AFrame": {
+          "target": "$member:ad-20-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D19ATint": {
+          "target": "$member:ad-20-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D19AVisible": {
+          "target": "$member:ad-20-ar-a-visible.Value",
+          "mode": "drive"
+        },
+        "D19BAtlas": {
+          "target": "$member:ad-20-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D19BFrame": {
+          "target": "$member:ad-20-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D19BTint": {
+          "target": "$member:ad-20-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D19BVisible": {
+          "target": "$member:ad-20-ar-b-visible.Value",
+          "mode": "drive"
+        },
+        "D19ACutoff": {
+          "target": "$member:ad-20-ar-a-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D19BCutoff": {
+          "target": "$member:ad-20-ar-b-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D20ID": {
+          "target": "$member:ad-21-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D20Migration": {
+          "target": "$member:ad-21-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D20AAtlas": {
+          "target": "$member:ad-21-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D20AFrame": {
+          "target": "$member:ad-21-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D20ATint": {
+          "target": "$member:ad-21-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D20AVisible": {
+          "target": "$member:ad-21-ar-a-visible.Value",
+          "mode": "drive"
+        },
+        "D20BAtlas": {
+          "target": "$member:ad-21-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D20BFrame": {
+          "target": "$member:ad-21-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D20BTint": {
+          "target": "$member:ad-21-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D20BVisible": {
+          "target": "$member:ad-21-ar-b-visible.Value",
+          "mode": "drive"
+        },
+        "D20AMask": {
+          "target": "$member:ad-21-ar-a-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D20BMask": {
+          "target": "$member:ad-21-ar-b-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D20LineOffset": {
+          "target": "$member:ad-21-ar-line-material.TextureOffset",
+          "mode": "drive"
+        },
+        "D20LineVisible": {
+          "target": "$member:ad-21-ar-line-visible.Value",
+          "mode": "drive"
+        },
+        "D21ID": {
+          "target": "$member:ad-22-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D21Migration": {
+          "target": "$member:ad-22-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D21AAtlas": {
+          "target": "$member:ad-22-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D21AFrame": {
+          "target": "$member:ad-22-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D21ATint": {
+          "target": "$member:ad-22-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D21AVisible": {
+          "target": "$member:ad-22-ar-a-visible.Value",
+          "mode": "drive"
+        },
+        "D21BAtlas": {
+          "target": "$member:ad-22-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D21BFrame": {
+          "target": "$member:ad-22-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D21BTint": {
+          "target": "$member:ad-22-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D21BVisible": {
+          "target": "$member:ad-22-ar-b-visible.Value",
+          "mode": "drive"
+        },
+        "D22ID": {
+          "target": "$member:ad-23-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D22Migration": {
+          "target": "$member:ad-23-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D22AAtlas": {
+          "target": "$member:ad-23-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D22AFrame": {
+          "target": "$member:ad-23-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D22ATint": {
+          "target": "$member:ad-23-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D22AVisible": {
+          "target": "$member:ad-23-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D22BAtlas": {
+          "target": "$member:ad-23-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D22BFrame": {
+          "target": "$member:ad-23-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D22BTint": {
+          "target": "$member:ad-23-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D22BVisible": {
+          "target": "$member:ad-23-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D22ACutoff": {
+          "target": "$member:ad-23-ar-a-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D22BCutoff": {
+          "target": "$member:ad-23-ar-b-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D23ID": {
+          "target": "$member:ad-24-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D23Migration": {
+          "target": "$member:ad-24-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D23AAtlas": {
+          "target": "$member:ad-24-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D23AFrame": {
+          "target": "$member:ad-24-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D23ATint": {
+          "target": "$member:ad-24-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D23AVisible": {
+          "target": "$member:ad-24-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D23BAtlas": {
+          "target": "$member:ad-24-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D23BFrame": {
+          "target": "$member:ad-24-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D23BTint": {
+          "target": "$member:ad-24-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D23BVisible": {
+          "target": "$member:ad-24-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D23AMask": {
+          "target": "$member:ad-24-ar-a-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D23BMask": {
+          "target": "$member:ad-24-ar-b-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D23LineOffset": {
+          "target": "$member:ad-24-ar-line-material.TextureOffset",
+          "mode": "drive"
+        },
+        "D23LineVisible": {
+          "target": "$member:ad-24-ar-line-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D24ID": {
+          "target": "$member:ad-25-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D24Migration": {
+          "target": "$member:ad-25-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D24AAtlas": {
+          "target": "$member:ad-25-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D24AFrame": {
+          "target": "$member:ad-25-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D24ATint": {
+          "target": "$member:ad-25-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D24AVisible": {
+          "target": "$member:ad-25-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D24BAtlas": {
+          "target": "$member:ad-25-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D24BFrame": {
+          "target": "$member:ad-25-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D24BTint": {
+          "target": "$member:ad-25-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D24BVisible": {
+          "target": "$member:ad-25-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D25ID": {
+          "target": "$member:ad-26-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D25Migration": {
+          "target": "$member:ad-26-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D25AAtlas": {
+          "target": "$member:ad-26-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D25AFrame": {
+          "target": "$member:ad-26-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D25ATint": {
+          "target": "$member:ad-26-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D25AVisible": {
+          "target": "$member:ad-26-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D25BAtlas": {
+          "target": "$member:ad-26-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D25BFrame": {
+          "target": "$member:ad-26-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D25BTint": {
+          "target": "$member:ad-26-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D25BVisible": {
+          "target": "$member:ad-26-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D25ACutoff": {
+          "target": "$member:ad-26-ar-a-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D25BCutoff": {
+          "target": "$member:ad-26-ar-b-material.AlphaCutoff",
+          "mode": "drive"
+        },
+        "D26ID": {
+          "target": "$member:ad-27-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D26Migration": {
+          "target": "$member:ad-27-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D26AAtlas": {
+          "target": "$member:ad-27-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D26AFrame": {
+          "target": "$member:ad-27-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D26ATint": {
+          "target": "$member:ad-27-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D26AVisible": {
+          "target": "$member:ad-27-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D26BAtlas": {
+          "target": "$member:ad-27-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D26BFrame": {
+          "target": "$member:ad-27-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D26BTint": {
+          "target": "$member:ad-27-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D26BVisible": {
+          "target": "$member:ad-27-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D26AMask": {
+          "target": "$member:ad-27-ar-a-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D26BMask": {
+          "target": "$member:ad-27-ar-b-material.MaskOffset",
+          "mode": "drive"
+        },
+        "D26LineOffset": {
+          "target": "$member:ad-27-ar-line-material.TextureOffset",
+          "mode": "drive"
+        },
+        "D26LineVisible": {
+          "target": "$member:ad-27-ar-line-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D27ID": {
+          "target": "$member:ad-28-ar-display-id.Value",
+          "mode": "source"
+        },
+        "D27Migration": {
+          "target": "$member:ad-28-ar-migration-enabled.Value",
+          "mode": "source"
+        },
+        "D27AAtlas": {
+          "target": "$member:ad-28-ar-a-mux.Index",
+          "mode": "drive"
+        },
+        "D27AFrame": {
+          "target": "$member:ad-28-ar-a-animator.Frame",
+          "mode": "drive"
+        },
+        "D27ATint": {
+          "target": "$member:ad-28-ar-a-material.TintColor",
+          "mode": "drive"
+        },
+        "D27AVisible": {
+          "target": "$member:ad-28-ar-a-front-renderer.Enabled",
+          "mode": "drive"
+        },
+        "D27BAtlas": {
+          "target": "$member:ad-28-ar-b-mux.Index",
+          "mode": "drive"
+        },
+        "D27BFrame": {
+          "target": "$member:ad-28-ar-b-animator.Frame",
+          "mode": "drive"
+        },
+        "D27BTint": {
+          "target": "$member:ad-28-ar-b-material.TintColor",
+          "mode": "drive"
+        },
+        "D27BVisible": {
+          "target": "$member:ad-28-ar-b-front-renderer.Enabled",
+          "mode": "drive"
+        }
+      }
+    }
+  ]
+}

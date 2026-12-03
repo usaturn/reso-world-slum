@@ -1,0 +1,16 @@
+# Repository for slum02 (origin: usaturn/reso-world-slum, public).
+# Generated or session-bound files stay out: environments, caches, ResoLoop state, bundles and build outputs.
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.resoloop/
+.worktrees/
+.superpowers/
+.claude/settings.local.json
+tmp/
+content/
+artifacts/*
+!artifacts/slum02/
+artifacts/slum02/*
+!artifacts/slum02/*.md

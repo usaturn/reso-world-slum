@@ -1,0 +1,88 @@
+// Pure per-local-user presentation (revision 1). No synchronized derived state or impulses.
+// Same expressions as modeling/slum02/ar_schedule.state_at: floating-point operations in the
+// same order and types; integer remainders are reduced in a different order to the same values.
+// The literal constants (glitch steps and colours, neon margin, MaskScale) copy ar_schedule's
+// constants: change them together with GLITCH_*, NEON_MARGIN and NEON_MASK_SCALE there.
+// Mode: 0 crossfade, 1 glitch, 2 neon-wipe, 3 dissolve (index in ar_schedule.MODES;
+// generation-time constant per device).
+module ARState
+in DisplayID: int
+in TimeSeconds: double
+in Mode: int
+out AAtlas: int
+out AFrame: int
+out ATint: colorX
+out AVisible: bool
+out AMask: float2
+out ACutoff: float
+out BAtlas: int
+out BFrame: int
+out BTint: colorX
+out BVisible: bool
+out BMask: float2
+out BCutoff: float
+out LineOffset: float2
+out LineVisible: bool
+where {
+    // q = floor(t/6) frames: [0,5) display, [5,6) transition. Remainders stay double, then int.
+    Q = Floor_Double(TimeSeconds / 6.0d);
+    U = TimeSeconds - Q * 6.0d;
+    FrameRem = Q mod 10.0d;
+    F = FrameRem->as<int>;
+    K = (Q - FrameRem) / 10.0d;
+    Sheet = ((DisplayID mod 24) + ((K mod 24.0d)->as<int>)) mod 24;
+    NextSheet = if F < 9 then Sheet else (Sheet + 1) mod 24;
+    NextF = if F < 9 then F + 1 else 0;
+    Odd = (Q mod 2.0d) > 0.0d;
+    Transition = U >= 5.0d;
+    P = if Transition then U - 5.0d else 0.0d;
+    // glitch: g = min(floor(6p), 5); j = (5g + 5*ID + 3q) % 6; next shown when j <= g.
+    // 5*ID and 3q are reduced mod 6 first (no int overflow; same value as Python's j).
+    G0 = FloorToInt_Double(P * 6.0d);
+    G = if G0 > 5 then 5 else G0;
+    J = ((5 * G) + (5 * (DisplayID mod 6)) + (3 * ((Q mod 2.0d)->as<int>))) mod 6;
+    GlitchNext = if Mode == 1 then (if Transition then J <= G else false) else false;
+    Colored = if Mode == 1 then Transition else false;
+    ColorR = if Colored then (if (J mod 3) == 1 then 0.8 else 1.0) else 1.0;
+    ColorG = if Colored then (if (J mod 3) == 2 then 0.8 else 1.0) else 1.0;
+    // neon-wipe: e alternates direction with q; A shows x > e', B shows x < e'.
+    E = if Odd then 1.0d - P else P;
+    Edge = E * 1.1d - 0.05d;
+    MaskX = 0.5d - (0.5d * Edge);  // 0.5 - MaskScale.x * e'
+    NeonA = E < 1.0d;
+    NeonB = E > 0.0d;
+    CurVis = if Mode == 0 then (1.0d - P) > 0.0d else if Mode == 1 then (if GlitchNext then false else true) else if Mode == 2 then (if Odd then NeonB else NeonA) else true;
+    NextVis = if Mode == 0 then P > 0.0d else if Mode == 1 then GlitchNext else if Mode == 2 then (if Odd then NeonA else NeonB) else P > 0.0d;
+    // dissolve: current AlphaCutoff p, next 1 - p (the hidden next layer at p = 0 gets 1).
+    ACut = if Odd then 1.0d - P else P;
+    BCut = if Odd then P else 1.0d - P;
+    CurAlpha = if Mode == 0 then 1.0d - P else 1.0d;
+    NextAlpha = if Mode == 0 then P else 1.0d;
+    // Physical layers alternate with q parity; a hidden layer is (1,1,1,0).
+    ASheet = if Odd then NextSheet else Sheet;
+    AF = if Odd then NextF else F;
+    AVis = if Odd then NextVis else CurVis;
+    AAlpha = if AVis then (if Odd then NextAlpha else CurAlpha) else 0.0d;
+    AR = if AVis then ColorR else 1.0;
+    AG = if AVis then ColorG else 1.0;
+    BSheet = if Odd then Sheet else NextSheet;
+    BF = if Odd then F else NextF;
+    BVis = if Odd then CurVis else NextVis;
+    BAlpha = if BVis then (if Odd then CurAlpha else NextAlpha) else 0.0d;
+    BR = if BVis then ColorR else 1.0;
+    BG = if BVis then ColorG else 1.0;
+    AAtlas = ASheet / 4;
+    AFrame = ((ASheet mod 4) * 10) + AF;
+    ATint = Pack_ColorX(AR, AG, 1.0, AAlpha->as<float>);
+    AVisible = AVis;
+    AMask = Pack_Float2(MaskX->as<float>, 0.0);
+    ACutoff = ACut->as<float>;
+    BAtlas = BSheet / 4;
+    BFrame = ((BSheet mod 4) * 10) + BF;
+    BTint = Pack_ColorX(BR, BG, 1.0, BAlpha->as<float>);
+    BVisible = BVis;
+    BMask = Pack_Float2(MaskX->as<float>, 0.0);
+    BCutoff = BCut->as<float>;
+    LineOffset = Pack_Float2((0.5d - Edge)->as<float>, 0.0);
+    LineVisible = if Mode == 2 then P > 0.0d else false;
+}

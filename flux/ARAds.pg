@@ -1,0 +1,678 @@
+// Local presentation: output Drives evaluate for each local user.
+// No impulses or synchronized derived state; one shared WorldTimeDouble.
+module ARAds
+in UseTestClock: bool
+in TestSeconds: double
+in PlaybackEnabled: bool
+in D00ID: int
+in D00Migration: bool
+out D00AAtlas: int
+out D00AFrame: int
+out D00ATint: colorX
+out D00AVisible: bool
+out D00BAtlas: int
+out D00BFrame: int
+out D00BTint: colorX
+out D00BVisible: bool
+in D01ID: int
+in D01Migration: bool
+out D01AAtlas: int
+out D01AFrame: int
+out D01ATint: colorX
+out D01AVisible: bool
+out D01BAtlas: int
+out D01BFrame: int
+out D01BTint: colorX
+out D01BVisible: bool
+out D01ACutoff: float
+out D01BCutoff: float
+in D02ID: int
+in D02Migration: bool
+out D02AAtlas: int
+out D02AFrame: int
+out D02ATint: colorX
+out D02AVisible: bool
+out D02BAtlas: int
+out D02BFrame: int
+out D02BTint: colorX
+out D02BVisible: bool
+out D02AMask: float2
+out D02BMask: float2
+out D02LineOffset: float2
+out D02LineVisible: bool
+in D03ID: int
+in D03Migration: bool
+out D03AAtlas: int
+out D03AFrame: int
+out D03ATint: colorX
+out D03AVisible: bool
+out D03BAtlas: int
+out D03BFrame: int
+out D03BTint: colorX
+out D03BVisible: bool
+in D04ID: int
+in D04Migration: bool
+out D04AAtlas: int
+out D04AFrame: int
+out D04ATint: colorX
+out D04AVisible: bool
+out D04BAtlas: int
+out D04BFrame: int
+out D04BTint: colorX
+out D04BVisible: bool
+out D04ACutoff: float
+out D04BCutoff: float
+in D05ID: int
+in D05Migration: bool
+out D05AAtlas: int
+out D05AFrame: int
+out D05ATint: colorX
+out D05AVisible: bool
+out D05BAtlas: int
+out D05BFrame: int
+out D05BTint: colorX
+out D05BVisible: bool
+out D05AMask: float2
+out D05BMask: float2
+out D05LineOffset: float2
+out D05LineVisible: bool
+in D06ID: int
+in D06Migration: bool
+out D06AAtlas: int
+out D06AFrame: int
+out D06ATint: colorX
+out D06AVisible: bool
+out D06BAtlas: int
+out D06BFrame: int
+out D06BTint: colorX
+out D06BVisible: bool
+in D07ID: int
+in D07Migration: bool
+out D07AAtlas: int
+out D07AFrame: int
+out D07ATint: colorX
+out D07AVisible: bool
+out D07BAtlas: int
+out D07BFrame: int
+out D07BTint: colorX
+out D07BVisible: bool
+out D07ACutoff: float
+out D07BCutoff: float
+in D08ID: int
+in D08Migration: bool
+out D08AAtlas: int
+out D08AFrame: int
+out D08ATint: colorX
+out D08AVisible: bool
+out D08BAtlas: int
+out D08BFrame: int
+out D08BTint: colorX
+out D08BVisible: bool
+out D08AMask: float2
+out D08BMask: float2
+out D08LineOffset: float2
+out D08LineVisible: bool
+in D09ID: int
+in D09Migration: bool
+out D09AAtlas: int
+out D09AFrame: int
+out D09ATint: colorX
+out D09AVisible: bool
+out D09BAtlas: int
+out D09BFrame: int
+out D09BTint: colorX
+out D09BVisible: bool
+in D10ID: int
+in D10Migration: bool
+out D10AAtlas: int
+out D10AFrame: int
+out D10ATint: colorX
+out D10AVisible: bool
+out D10BAtlas: int
+out D10BFrame: int
+out D10BTint: colorX
+out D10BVisible: bool
+out D10ACutoff: float
+out D10BCutoff: float
+in D11ID: int
+in D11Migration: bool
+out D11AAtlas: int
+out D11AFrame: int
+out D11ATint: colorX
+out D11AVisible: bool
+out D11BAtlas: int
+out D11BFrame: int
+out D11BTint: colorX
+out D11BVisible: bool
+out D11AMask: float2
+out D11BMask: float2
+out D11LineOffset: float2
+out D11LineVisible: bool
+in D12ID: int
+in D12Migration: bool
+out D12AAtlas: int
+out D12AFrame: int
+out D12ATint: colorX
+out D12AVisible: bool
+out D12BAtlas: int
+out D12BFrame: int
+out D12BTint: colorX
+out D12BVisible: bool
+in D13ID: int
+in D13Migration: bool
+out D13AAtlas: int
+out D13AFrame: int
+out D13ATint: colorX
+out D13AVisible: bool
+out D13BAtlas: int
+out D13BFrame: int
+out D13BTint: colorX
+out D13BVisible: bool
+out D13ACutoff: float
+out D13BCutoff: float
+in D14ID: int
+in D14Migration: bool
+out D14AAtlas: int
+out D14AFrame: int
+out D14ATint: colorX
+out D14AVisible: bool
+out D14BAtlas: int
+out D14BFrame: int
+out D14BTint: colorX
+out D14BVisible: bool
+out D14AMask: float2
+out D14BMask: float2
+out D14LineOffset: float2
+out D14LineVisible: bool
+in D15ID: int
+in D15Migration: bool
+out D15AAtlas: int
+out D15AFrame: int
+out D15ATint: colorX
+out D15AVisible: bool
+out D15BAtlas: int
+out D15BFrame: int
+out D15BTint: colorX
+out D15BVisible: bool
+in D16ID: int
+in D16Migration: bool
+out D16AAtlas: int
+out D16AFrame: int
+out D16ATint: colorX
+out D16AVisible: bool
+out D16BAtlas: int
+out D16BFrame: int
+out D16BTint: colorX
+out D16BVisible: bool
+out D16ACutoff: float
+out D16BCutoff: float
+in D17ID: int
+in D17Migration: bool
+out D17AAtlas: int
+out D17AFrame: int
+out D17ATint: colorX
+out D17AVisible: bool
+out D17BAtlas: int
+out D17BFrame: int
+out D17BTint: colorX
+out D17BVisible: bool
+out D17AMask: float2
+out D17BMask: float2
+out D17LineOffset: float2
+out D17LineVisible: bool
+in D18ID: int
+in D18Migration: bool
+out D18AAtlas: int
+out D18AFrame: int
+out D18ATint: colorX
+out D18AVisible: bool
+out D18BAtlas: int
+out D18BFrame: int
+out D18BTint: colorX
+out D18BVisible: bool
+in D19ID: int
+in D19Migration: bool
+out D19AAtlas: int
+out D19AFrame: int
+out D19ATint: colorX
+out D19AVisible: bool
+out D19BAtlas: int
+out D19BFrame: int
+out D19BTint: colorX
+out D19BVisible: bool
+out D19ACutoff: float
+out D19BCutoff: float
+in D20ID: int
+in D20Migration: bool
+out D20AAtlas: int
+out D20AFrame: int
+out D20ATint: colorX
+out D20AVisible: bool
+out D20BAtlas: int
+out D20BFrame: int
+out D20BTint: colorX
+out D20BVisible: bool
+out D20AMask: float2
+out D20BMask: float2
+out D20LineOffset: float2
+out D20LineVisible: bool
+in D21ID: int
+in D21Migration: bool
+out D21AAtlas: int
+out D21AFrame: int
+out D21ATint: colorX
+out D21AVisible: bool
+out D21BAtlas: int
+out D21BFrame: int
+out D21BTint: colorX
+out D21BVisible: bool
+in D22ID: int
+in D22Migration: bool
+out D22AAtlas: int
+out D22AFrame: int
+out D22ATint: colorX
+out D22AVisible: bool
+out D22BAtlas: int
+out D22BFrame: int
+out D22BTint: colorX
+out D22BVisible: bool
+out D22ACutoff: float
+out D22BCutoff: float
+in D23ID: int
+in D23Migration: bool
+out D23AAtlas: int
+out D23AFrame: int
+out D23ATint: colorX
+out D23AVisible: bool
+out D23BAtlas: int
+out D23BFrame: int
+out D23BTint: colorX
+out D23BVisible: bool
+out D23AMask: float2
+out D23BMask: float2
+out D23LineOffset: float2
+out D23LineVisible: bool
+in D24ID: int
+in D24Migration: bool
+out D24AAtlas: int
+out D24AFrame: int
+out D24ATint: colorX
+out D24AVisible: bool
+out D24BAtlas: int
+out D24BFrame: int
+out D24BTint: colorX
+out D24BVisible: bool
+in D25ID: int
+in D25Migration: bool
+out D25AAtlas: int
+out D25AFrame: int
+out D25ATint: colorX
+out D25AVisible: bool
+out D25BAtlas: int
+out D25BFrame: int
+out D25BTint: colorX
+out D25BVisible: bool
+out D25ACutoff: float
+out D25BCutoff: float
+in D26ID: int
+in D26Migration: bool
+out D26AAtlas: int
+out D26AFrame: int
+out D26ATint: colorX
+out D26AVisible: bool
+out D26BAtlas: int
+out D26BFrame: int
+out D26BTint: colorX
+out D26BVisible: bool
+out D26AMask: float2
+out D26BMask: float2
+out D26LineOffset: float2
+out D26LineVisible: bool
+in D27ID: int
+in D27Migration: bool
+out D27AAtlas: int
+out D27AFrame: int
+out D27ATint: colorX
+out D27AVisible: bool
+out D27BAtlas: int
+out D27BFrame: int
+out D27BTint: colorX
+out D27BVisible: bool
+use ARState
+where {
+    Time = if UseTestClock then TestSeconds else WorldTimeDouble;
+    D00State = ARState(DisplayID=D00ID, TimeSeconds=Time, Mode=0);
+    D00Gate = if PlaybackEnabled then D00Migration else false;
+    D00AAtlas = D00State.AAtlas;
+    D00AFrame = D00State.AFrame;
+    D00ATint = D00State.ATint;
+    D00AVisible = if D00Gate then D00State.AVisible else false;
+    D00BAtlas = D00State.BAtlas;
+    D00BFrame = D00State.BFrame;
+    D00BTint = D00State.BTint;
+    D00BVisible = if D00Gate then D00State.BVisible else false;
+    D01State = ARState(DisplayID=D01ID, TimeSeconds=Time, Mode=3);
+    D01Gate = if PlaybackEnabled then D01Migration else false;
+    D01AAtlas = D01State.AAtlas;
+    D01AFrame = D01State.AFrame;
+    D01ATint = D01State.ATint;
+    D01AVisible = if D01Gate then D01State.AVisible else false;
+    D01BAtlas = D01State.BAtlas;
+    D01BFrame = D01State.BFrame;
+    D01BTint = D01State.BTint;
+    D01BVisible = if D01Gate then D01State.BVisible else false;
+    D01ACutoff = D01State.ACutoff;
+    D01BCutoff = D01State.BCutoff;
+    D02State = ARState(DisplayID=D02ID, TimeSeconds=Time, Mode=2);
+    D02Gate = if PlaybackEnabled then D02Migration else false;
+    D02AAtlas = D02State.AAtlas;
+    D02AFrame = D02State.AFrame;
+    D02ATint = D02State.ATint;
+    D02AVisible = if D02Gate then D02State.AVisible else false;
+    D02BAtlas = D02State.BAtlas;
+    D02BFrame = D02State.BFrame;
+    D02BTint = D02State.BTint;
+    D02BVisible = if D02Gate then D02State.BVisible else false;
+    D02AMask = D02State.AMask;
+    D02BMask = D02State.BMask;
+    D02LineOffset = D02State.LineOffset;
+    D02LineVisible = if D02Gate then D02State.LineVisible else false;
+    D03State = ARState(DisplayID=D03ID, TimeSeconds=Time, Mode=0);
+    D03Gate = if PlaybackEnabled then D03Migration else false;
+    D03AAtlas = D03State.AAtlas;
+    D03AFrame = D03State.AFrame;
+    D03ATint = D03State.ATint;
+    D03AVisible = if D03Gate then D03State.AVisible else false;
+    D03BAtlas = D03State.BAtlas;
+    D03BFrame = D03State.BFrame;
+    D03BTint = D03State.BTint;
+    D03BVisible = if D03Gate then D03State.BVisible else false;
+    D04State = ARState(DisplayID=D04ID, TimeSeconds=Time, Mode=3);
+    D04Gate = if PlaybackEnabled then D04Migration else false;
+    D04AAtlas = D04State.AAtlas;
+    D04AFrame = D04State.AFrame;
+    D04ATint = D04State.ATint;
+    D04AVisible = if D04Gate then D04State.AVisible else false;
+    D04BAtlas = D04State.BAtlas;
+    D04BFrame = D04State.BFrame;
+    D04BTint = D04State.BTint;
+    D04BVisible = if D04Gate then D04State.BVisible else false;
+    D04ACutoff = D04State.ACutoff;
+    D04BCutoff = D04State.BCutoff;
+    D05State = ARState(DisplayID=D05ID, TimeSeconds=Time, Mode=2);
+    D05Gate = if PlaybackEnabled then D05Migration else false;
+    D05AAtlas = D05State.AAtlas;
+    D05AFrame = D05State.AFrame;
+    D05ATint = D05State.ATint;
+    D05AVisible = if D05Gate then D05State.AVisible else false;
+    D05BAtlas = D05State.BAtlas;
+    D05BFrame = D05State.BFrame;
+    D05BTint = D05State.BTint;
+    D05BVisible = if D05Gate then D05State.BVisible else false;
+    D05AMask = D05State.AMask;
+    D05BMask = D05State.BMask;
+    D05LineOffset = D05State.LineOffset;
+    D05LineVisible = if D05Gate then D05State.LineVisible else false;
+    D06State = ARState(DisplayID=D06ID, TimeSeconds=Time, Mode=0);
+    D06Gate = if PlaybackEnabled then D06Migration else false;
+    D06AAtlas = D06State.AAtlas;
+    D06AFrame = D06State.AFrame;
+    D06ATint = D06State.ATint;
+    D06AVisible = if D06Gate then D06State.AVisible else false;
+    D06BAtlas = D06State.BAtlas;
+    D06BFrame = D06State.BFrame;
+    D06BTint = D06State.BTint;
+    D06BVisible = if D06Gate then D06State.BVisible else false;
+    D07State = ARState(DisplayID=D07ID, TimeSeconds=Time, Mode=3);
+    D07Gate = if PlaybackEnabled then D07Migration else false;
+    D07AAtlas = D07State.AAtlas;
+    D07AFrame = D07State.AFrame;
+    D07ATint = D07State.ATint;
+    D07AVisible = if D07Gate then D07State.AVisible else false;
+    D07BAtlas = D07State.BAtlas;
+    D07BFrame = D07State.BFrame;
+    D07BTint = D07State.BTint;
+    D07BVisible = if D07Gate then D07State.BVisible else false;
+    D07ACutoff = D07State.ACutoff;
+    D07BCutoff = D07State.BCutoff;
+    D08State = ARState(DisplayID=D08ID, TimeSeconds=Time, Mode=2);
+    D08Gate = if PlaybackEnabled then D08Migration else false;
+    D08AAtlas = D08State.AAtlas;
+    D08AFrame = D08State.AFrame;
+    D08ATint = D08State.ATint;
+    D08AVisible = if D08Gate then D08State.AVisible else false;
+    D08BAtlas = D08State.BAtlas;
+    D08BFrame = D08State.BFrame;
+    D08BTint = D08State.BTint;
+    D08BVisible = if D08Gate then D08State.BVisible else false;
+    D08AMask = D08State.AMask;
+    D08BMask = D08State.BMask;
+    D08LineOffset = D08State.LineOffset;
+    D08LineVisible = if D08Gate then D08State.LineVisible else false;
+    D09State = ARState(DisplayID=D09ID, TimeSeconds=Time, Mode=0);
+    D09Gate = if PlaybackEnabled then D09Migration else false;
+    D09AAtlas = D09State.AAtlas;
+    D09AFrame = D09State.AFrame;
+    D09ATint = D09State.ATint;
+    D09AVisible = if D09Gate then D09State.AVisible else false;
+    D09BAtlas = D09State.BAtlas;
+    D09BFrame = D09State.BFrame;
+    D09BTint = D09State.BTint;
+    D09BVisible = if D09Gate then D09State.BVisible else false;
+    D10State = ARState(DisplayID=D10ID, TimeSeconds=Time, Mode=3);
+    D10Gate = if PlaybackEnabled then D10Migration else false;
+    D10AAtlas = D10State.AAtlas;
+    D10AFrame = D10State.AFrame;
+    D10ATint = D10State.ATint;
+    D10AVisible = if D10Gate then D10State.AVisible else false;
+    D10BAtlas = D10State.BAtlas;
+    D10BFrame = D10State.BFrame;
+    D10BTint = D10State.BTint;
+    D10BVisible = if D10Gate then D10State.BVisible else false;
+    D10ACutoff = D10State.ACutoff;
+    D10BCutoff = D10State.BCutoff;
+    D11State = ARState(DisplayID=D11ID, TimeSeconds=Time, Mode=2);
+    D11Gate = if PlaybackEnabled then D11Migration else false;
+    D11AAtlas = D11State.AAtlas;
+    D11AFrame = D11State.AFrame;
+    D11ATint = D11State.ATint;
+    D11AVisible = if D11Gate then D11State.AVisible else false;
+    D11BAtlas = D11State.BAtlas;
+    D11BFrame = D11State.BFrame;
+    D11BTint = D11State.BTint;
+    D11BVisible = if D11Gate then D11State.BVisible else false;
+    D11AMask = D11State.AMask;
+    D11BMask = D11State.BMask;
+    D11LineOffset = D11State.LineOffset;
+    D11LineVisible = if D11Gate then D11State.LineVisible else false;
+    D12State = ARState(DisplayID=D12ID, TimeSeconds=Time, Mode=0);
+    D12Gate = if PlaybackEnabled then D12Migration else false;
+    D12AAtlas = D12State.AAtlas;
+    D12AFrame = D12State.AFrame;
+    D12ATint = D12State.ATint;
+    D12AVisible = if D12Gate then D12State.AVisible else false;
+    D12BAtlas = D12State.BAtlas;
+    D12BFrame = D12State.BFrame;
+    D12BTint = D12State.BTint;
+    D12BVisible = if D12Gate then D12State.BVisible else false;
+    D13State = ARState(DisplayID=D13ID, TimeSeconds=Time, Mode=3);
+    D13Gate = if PlaybackEnabled then D13Migration else false;
+    D13AAtlas = D13State.AAtlas;
+    D13AFrame = D13State.AFrame;
+    D13ATint = D13State.ATint;
+    D13AVisible = if D13Gate then D13State.AVisible else false;
+    D13BAtlas = D13State.BAtlas;
+    D13BFrame = D13State.BFrame;
+    D13BTint = D13State.BTint;
+    D13BVisible = if D13Gate then D13State.BVisible else false;
+    D13ACutoff = D13State.ACutoff;
+    D13BCutoff = D13State.BCutoff;
+    D14State = ARState(DisplayID=D14ID, TimeSeconds=Time, Mode=2);
+    D14Gate = if PlaybackEnabled then D14Migration else false;
+    D14AAtlas = D14State.AAtlas;
+    D14AFrame = D14State.AFrame;
+    D14ATint = D14State.ATint;
+    D14AVisible = if D14Gate then D14State.AVisible else false;
+    D14BAtlas = D14State.BAtlas;
+    D14BFrame = D14State.BFrame;
+    D14BTint = D14State.BTint;
+    D14BVisible = if D14Gate then D14State.BVisible else false;
+    D14AMask = D14State.AMask;
+    D14BMask = D14State.BMask;
+    D14LineOffset = D14State.LineOffset;
+    D14LineVisible = if D14Gate then D14State.LineVisible else false;
+    D15State = ARState(DisplayID=D15ID, TimeSeconds=Time, Mode=0);
+    D15Gate = if PlaybackEnabled then D15Migration else false;
+    D15AAtlas = D15State.AAtlas;
+    D15AFrame = D15State.AFrame;
+    D15ATint = D15State.ATint;
+    D15AVisible = if D15Gate then D15State.AVisible else false;
+    D15BAtlas = D15State.BAtlas;
+    D15BFrame = D15State.BFrame;
+    D15BTint = D15State.BTint;
+    D15BVisible = if D15Gate then D15State.BVisible else false;
+    D16State = ARState(DisplayID=D16ID, TimeSeconds=Time, Mode=3);
+    D16Gate = if PlaybackEnabled then D16Migration else false;
+    D16AAtlas = D16State.AAtlas;
+    D16AFrame = D16State.AFrame;
+    D16ATint = D16State.ATint;
+    D16AVisible = if D16Gate then D16State.AVisible else false;
+    D16BAtlas = D16State.BAtlas;
+    D16BFrame = D16State.BFrame;
+    D16BTint = D16State.BTint;
+    D16BVisible = if D16Gate then D16State.BVisible else false;
+    D16ACutoff = D16State.ACutoff;
+    D16BCutoff = D16State.BCutoff;
+    D17State = ARState(DisplayID=D17ID, TimeSeconds=Time, Mode=2);
+    D17Gate = if PlaybackEnabled then D17Migration else false;
+    D17AAtlas = D17State.AAtlas;
+    D17AFrame = D17State.AFrame;
+    D17ATint = D17State.ATint;
+    D17AVisible = if D17Gate then D17State.AVisible else false;
+    D17BAtlas = D17State.BAtlas;
+    D17BFrame = D17State.BFrame;
+    D17BTint = D17State.BTint;
+    D17BVisible = if D17Gate then D17State.BVisible else false;
+    D17AMask = D17State.AMask;
+    D17BMask = D17State.BMask;
+    D17LineOffset = D17State.LineOffset;
+    D17LineVisible = if D17Gate then D17State.LineVisible else false;
+    D18State = ARState(DisplayID=D18ID, TimeSeconds=Time, Mode=0);
+    D18Gate = if PlaybackEnabled then D18Migration else false;
+    D18AAtlas = D18State.AAtlas;
+    D18AFrame = D18State.AFrame;
+    D18ATint = D18State.ATint;
+    D18AVisible = if D18Gate then D18State.AVisible else false;
+    D18BAtlas = D18State.BAtlas;
+    D18BFrame = D18State.BFrame;
+    D18BTint = D18State.BTint;
+    D18BVisible = if D18Gate then D18State.BVisible else false;
+    D19State = ARState(DisplayID=D19ID, TimeSeconds=Time, Mode=3);
+    D19Gate = if PlaybackEnabled then D19Migration else false;
+    D19AAtlas = D19State.AAtlas;
+    D19AFrame = D19State.AFrame;
+    D19ATint = D19State.ATint;
+    D19AVisible = if D19Gate then D19State.AVisible else false;
+    D19BAtlas = D19State.BAtlas;
+    D19BFrame = D19State.BFrame;
+    D19BTint = D19State.BTint;
+    D19BVisible = if D19Gate then D19State.BVisible else false;
+    D19ACutoff = D19State.ACutoff;
+    D19BCutoff = D19State.BCutoff;
+    D20State = ARState(DisplayID=D20ID, TimeSeconds=Time, Mode=2);
+    D20Gate = if PlaybackEnabled then D20Migration else false;
+    D20AAtlas = D20State.AAtlas;
+    D20AFrame = D20State.AFrame;
+    D20ATint = D20State.ATint;
+    D20AVisible = if D20Gate then D20State.AVisible else false;
+    D20BAtlas = D20State.BAtlas;
+    D20BFrame = D20State.BFrame;
+    D20BTint = D20State.BTint;
+    D20BVisible = if D20Gate then D20State.BVisible else false;
+    D20AMask = D20State.AMask;
+    D20BMask = D20State.BMask;
+    D20LineOffset = D20State.LineOffset;
+    D20LineVisible = if D20Gate then D20State.LineVisible else false;
+    D21State = ARState(DisplayID=D21ID, TimeSeconds=Time, Mode=0);
+    D21Gate = if PlaybackEnabled then D21Migration else false;
+    D21AAtlas = D21State.AAtlas;
+    D21AFrame = D21State.AFrame;
+    D21ATint = D21State.ATint;
+    D21AVisible = if D21Gate then D21State.AVisible else false;
+    D21BAtlas = D21State.BAtlas;
+    D21BFrame = D21State.BFrame;
+    D21BTint = D21State.BTint;
+    D21BVisible = if D21Gate then D21State.BVisible else false;
+    D22State = ARState(DisplayID=D22ID, TimeSeconds=Time, Mode=3);
+    D22Gate = if PlaybackEnabled then D22Migration else false;
+    D22AAtlas = D22State.AAtlas;
+    D22AFrame = D22State.AFrame;
+    D22ATint = D22State.ATint;
+    D22AVisible = if D22Gate then D22State.AVisible else false;
+    D22BAtlas = D22State.BAtlas;
+    D22BFrame = D22State.BFrame;
+    D22BTint = D22State.BTint;
+    D22BVisible = if D22Gate then D22State.BVisible else false;
+    D22ACutoff = D22State.ACutoff;
+    D22BCutoff = D22State.BCutoff;
+    D23State = ARState(DisplayID=D23ID, TimeSeconds=Time, Mode=2);
+    D23Gate = if PlaybackEnabled then D23Migration else false;
+    D23AAtlas = D23State.AAtlas;
+    D23AFrame = D23State.AFrame;
+    D23ATint = D23State.ATint;
+    D23AVisible = if D23Gate then D23State.AVisible else false;
+    D23BAtlas = D23State.BAtlas;
+    D23BFrame = D23State.BFrame;
+    D23BTint = D23State.BTint;
+    D23BVisible = if D23Gate then D23State.BVisible else false;
+    D23AMask = D23State.AMask;
+    D23BMask = D23State.BMask;
+    D23LineOffset = D23State.LineOffset;
+    D23LineVisible = if D23Gate then D23State.LineVisible else false;
+    D24State = ARState(DisplayID=D24ID, TimeSeconds=Time, Mode=0);
+    D24Gate = if PlaybackEnabled then D24Migration else false;
+    D24AAtlas = D24State.AAtlas;
+    D24AFrame = D24State.AFrame;
+    D24ATint = D24State.ATint;
+    D24AVisible = if D24Gate then D24State.AVisible else false;
+    D24BAtlas = D24State.BAtlas;
+    D24BFrame = D24State.BFrame;
+    D24BTint = D24State.BTint;
+    D24BVisible = if D24Gate then D24State.BVisible else false;
+    D25State = ARState(DisplayID=D25ID, TimeSeconds=Time, Mode=3);
+    D25Gate = if PlaybackEnabled then D25Migration else false;
+    D25AAtlas = D25State.AAtlas;
+    D25AFrame = D25State.AFrame;
+    D25ATint = D25State.ATint;
+    D25AVisible = if D25Gate then D25State.AVisible else false;
+    D25BAtlas = D25State.BAtlas;
+    D25BFrame = D25State.BFrame;
+    D25BTint = D25State.BTint;
+    D25BVisible = if D25Gate then D25State.BVisible else false;
+    D25ACutoff = D25State.ACutoff;
+    D25BCutoff = D25State.BCutoff;
+    D26State = ARState(DisplayID=D26ID, TimeSeconds=Time, Mode=2);
+    D26Gate = if PlaybackEnabled then D26Migration else false;
+    D26AAtlas = D26State.AAtlas;
+    D26AFrame = D26State.AFrame;
+    D26ATint = D26State.ATint;
+    D26AVisible = if D26Gate then D26State.AVisible else false;
+    D26BAtlas = D26State.BAtlas;
+    D26BFrame = D26State.BFrame;
+    D26BTint = D26State.BTint;
+    D26BVisible = if D26Gate then D26State.BVisible else false;
+    D26AMask = D26State.AMask;
+    D26BMask = D26State.BMask;
+    D26LineOffset = D26State.LineOffset;
+    D26LineVisible = if D26Gate then D26State.LineVisible else false;
+    D27State = ARState(DisplayID=D27ID, TimeSeconds=Time, Mode=0);
+    D27Gate = if PlaybackEnabled then D27Migration else false;
+    D27AAtlas = D27State.AAtlas;
+    D27AFrame = D27State.AFrame;
+    D27ATint = D27State.ATint;
+    D27AVisible = if D27Gate then D27State.AVisible else false;
+    D27BAtlas = D27State.BAtlas;
+    D27BFrame = D27State.BFrame;
+    D27BTint = D27State.BTint;
+    D27BVisible = if D27Gate then D27State.BVisible else false;
+}
